@@ -7,6 +7,13 @@
   --white: #ffffff;
   --accent-red: #d71920;
   --accent-yellow: #ffc20e;
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.14vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+  --heading-md: clamp(1.3rem, 1.15rem + 0.6vw, 1.75rem);
+  --heading-lg: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --heading-xl: clamp(2.15rem, 1.6rem + 2.5vw, 4rem);
 }
 
 * {
@@ -22,6 +29,7 @@ html {
 
 body {
   color: var(--dark-text);
+  font-size: var(--text-base);
   line-height: 1.6;
   background-color: var(--white);
 }
@@ -59,6 +67,18 @@ h3 {
   margin-bottom: 1rem;
 }
 
+h1 {
+  font-size: var(--heading-xl);
+}
+
+h2 {
+  font-size: var(--heading-lg);
+}
+
+h3 {
+  font-size: var(--heading-md);
+}
+
 .section > h2 {
   position: relative;
   width: fit-content;
@@ -89,7 +109,7 @@ h3 {
   max-width: 800px;
   margin: 0 auto 3rem auto;
   color: var(--gray-text);
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
 /* Ambition */
@@ -119,7 +139,7 @@ h3 {
   max-width: 620px;
   margin: 0 auto 1rem;
   color: var(--accent-red);
-  font-size: clamp(0.68rem, 1.2vw, 0.82rem);
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: clamp(0.08em, 0.7vw, 0.14em);
   line-height: 1.5;
@@ -131,7 +151,7 @@ h3 {
   max-width: 620px;
   margin-bottom: 1.15rem;
   color: var(--dark-green);
-  font-size: clamp(1.7rem, 3.3vw, 2.65rem);
+  font-size: var(--heading-lg);
   line-height: 1.15;
 }
 
@@ -144,7 +164,7 @@ h3 {
   max-width: 650px;
   margin-bottom: 1rem;
   color: var(--gray-text);
-  font-size: 1.04rem;
+  font-size: var(--text-base);
 }
 
 .mission-intro p strong {
@@ -180,14 +200,14 @@ h3 {
 .mission-resource > i:first-child {
   flex: 0 0 1.65rem;
   color: var(--primary-green);
-  font-size: 1.65rem;
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
   text-align: center;
 }
 
 .mission-resource > i:last-child {
   margin-left: auto;
   color: var(--gray-text);
-  font-size: 0.85rem;
+  font-size: var(--text-xs);
 }
 
 .mission-resource span {
@@ -197,12 +217,12 @@ h3 {
 
 .mission-resource strong {
   color: var(--dark-green);
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
 }
 
 .mission-resource small {
   color: var(--gray-text);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
 }
 
 @media (max-width: 980px) {
@@ -256,7 +276,7 @@ h3 {
   flex: 0 0 1.5rem;
   margin-top: 0.2rem;
   color: var(--primary-green);
-  font-size: 1.35rem;
+  font-size: var(--heading-md);
   text-align: center;
 }
 
@@ -271,12 +291,12 @@ h3 {
 .mission-pillar h4 {
   margin-bottom: 0.25rem;
   color: var(--dark-text);
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .mission-pillar p {
   color: var(--gray-text);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
 }
 
@@ -296,7 +316,7 @@ h3 {
 }
 
 .mission-action strong {
-  font-size: 1.05rem;
+  font-size: var(--text-base);
 }
 
 .mission-action .btn-outline {
@@ -319,7 +339,9 @@ h3 {
   padding: 0.65rem 5%;
   background-color: var(--white);
   border-bottom: 1px solid rgba(6, 87, 32, 0.1);
-  box-shadow: 0 4px 18px rgba(6, 87, 32, 0.08);
+  box-shadow:
+    0 10px 28px rgba(8, 124, 59, 0.2),
+    0 3px 8px rgba(24, 53, 42, 0.1);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -349,22 +371,21 @@ h3 {
 
 .brand-name strong {
   color: var(--primary-green);
-  font-size: clamp(0.9rem, 2vw, 1.18rem);
+  font-size: clamp(0.9rem, 0.82rem + 0.55vw, 1.18rem);
   letter-spacing: 0.02em;
 }
 
 .brand-name > span {
   margin-top: 0.28rem;
   color: var(--accent-red);
-  font-size: clamp(0.65rem, 1.5vw, 0.88rem);
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: clamp(0.08em, 0.8vw, 0.2em);
   text-transform: uppercase;
 }
 
-.brand-name em {
+.brand-name .brand-name-africa {
   color: var(--primary-green);
-  font-style: normal;
 }
 
 .navbar ul {
@@ -390,7 +411,7 @@ h3 {
 .navbar nav a:not(.btn-primary) {
   position: relative;
   padding: 0.7rem 0.1rem;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
 }
 
 .navbar nav a:not(.btn-primary)::after {
@@ -424,7 +445,7 @@ h3 {
   background: var(--white);
   color: var(--dark-green);
   cursor: pointer;
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -551,7 +572,7 @@ h3 {
   display: block;
   margin-bottom: 1rem;
   color: var(--accent-yellow);
-  font-size: clamp(0.7rem, 1.3vw, 0.86rem);
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.18em;
   line-height: 1.45;
@@ -561,12 +582,12 @@ h3 {
 .hero h1 {
   color: var(--white);
   max-width: 950px;
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-size: var(--heading-xl);
   line-height: 1.1;
 }
 
 .hero p {
-  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-size: var(--text-lg);
   max-width: 700px;
   margin: 0 auto 2rem auto;
 }
@@ -575,22 +596,51 @@ h3 {
   position: relative;
   max-width: 700px;
   margin: 2.25rem auto 2.25rem;
-  padding: 1.2rem 1.5rem 1.35rem;
+  padding: 1.2rem 2.75rem 1.35rem;
   border-top: 1px solid rgba(255, 194, 14, 0.55);
   border-bottom: 1px solid rgba(255, 194, 14, 0.55);
   color: var(--white);
-  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  font-size: clamp(1.05rem, 0.95rem + 0.65vw, 1.45rem);
   font-style: italic;
   font-weight: 700;
   line-height: 1.5;
   text-align: center;
 }
 
+.hero-quote-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: block;
+  width: 100%;
+  text-align: center;
+  will-change: transform;
+}
+
+.hero-quote-window {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(5rem, 8vw, 6rem);
+  overflow: hidden;
+}
+
+.hero-quote:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-quote-text {
+    will-change: auto;
+  }
+}
+
 .hero-quote::before,
 .hero-quote::after {
   position: absolute;
   color: var(--accent-yellow);
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
   font-style: normal;
   line-height: 1;
 }
@@ -611,7 +661,7 @@ h3 {
   display: block;
   margin-top: 0.35rem;
   color: var(--accent-yellow);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-style: normal;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -662,6 +712,88 @@ h3 {
   box-shadow: 0 12px 24px rgba(8, 124, 59, 0.12);
 }
 
+.python-modules {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 1.25rem;
+}
+
+.python-module {
+  min-height: 0;
+  padding: 1.5rem 1.5rem 1.5rem 4.5rem;
+  text-align: left;
+}
+
+.python-module:nth-child(3n + 2) {
+  border-top-color: var(--accent-yellow);
+}
+
+.python-module:nth-child(3n) {
+  border-top-color: var(--accent-red);
+}
+
+.python-module .step-number {
+  top: 1.5rem;
+  right: auto;
+  left: 1.25rem;
+}
+
+.python-module .card-icon {
+  margin-bottom: 0.35rem;
+  font-size: var(--heading-md);
+}
+
+.python-module h3 {
+  margin-bottom: 0.5rem;
+}
+
+.module-project {
+  margin-top: 0.75rem;
+  color: var(--dark-green);
+  font-size: var(--text-sm);
+}
+
+.certification-requirements {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2rem;
+  margin: 2.5rem auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid #dce9e1;
+  border-left: 6px solid var(--primary-green);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 10px 28px rgba(8, 124, 59, 0.08);
+}
+
+.requirements-kicker {
+  color: var(--accent-red);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.certification-requirements h3 {
+  margin: 0.35rem 0 0.5rem;
+}
+
+.certification-requirements p {
+  color: var(--gray-text);
+}
+
+.required-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.required-projects li {
+  padding-left: 0.25rem;
+  color: var(--dark-text);
+}
+
 .step-number {
   position: absolute;
   top: 0.9rem;
@@ -675,13 +807,13 @@ h3 {
   border-radius: 50%;
   background-color: var(--white);
   color: var(--accent-red);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.04em;
 }
 
 .card-icon {
-  font-size: 3rem;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
   color: var(--primary-green);
   margin-bottom: 1rem;
 }
@@ -694,6 +826,16 @@ h3 {
 .card h3 a:hover {
   color: var(--primary-green);
   text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .certification-requirements {
+    grid-template-columns: 1fr;
+  }
+
+  .required-projects {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Mentorat */
@@ -784,7 +926,7 @@ h3 {
 .founder-links a i {
   flex: 0 0 1.15rem;
   width: 1.15rem;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   line-height: 1;
   text-align: center;
 }
@@ -870,7 +1012,7 @@ h3 {
   display: block;
   margin-bottom: 0.35rem;
   color: var(--primary-green);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -879,7 +1021,7 @@ h3 {
 .form-header h3 {
   margin-bottom: 0.45rem;
   color: var(--dark-text);
-  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.7rem);
 }
 
 .form-header p {
@@ -888,7 +1030,7 @@ h3 {
 
 .required-note {
   margin-top: 0.85rem;
-  font-size: 0.86rem;
+  font-size: var(--text-xs);
 }
 
 .required-note span,
@@ -919,7 +1061,7 @@ h3 {
   border-radius: 7px;
   background: #fbfdfc;
   color: var(--dark-text);
-  font-size: 1rem;
+  font-size: var(--text-base);
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
@@ -941,7 +1083,7 @@ h3 {
   display: block;
   margin-top: 0.4rem;
   color: var(--gray-text);
-  font-size: 0.82rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
 }
 
@@ -966,7 +1108,7 @@ h3 {
 
 .checkbox-group label {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
@@ -1019,7 +1161,7 @@ h3 {
   justify-content: center;
   gap: 0.6rem;
   min-height: 3.2rem;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
 .form-confidentiality {
@@ -1029,7 +1171,7 @@ h3 {
   gap: 0.4rem;
   margin-top: 1rem;
   color: var(--gray-text);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   text-align: center;
 }
 
@@ -1071,7 +1213,7 @@ h3 {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  font-size: 28px;
+  font-size: clamp(1.5rem, 1.3rem + 0.5vw, 1.75rem);
   font-weight: bold;
   cursor: pointer;
   color: #aaa;
@@ -1106,25 +1248,25 @@ h3 {
 
 .footer-logo-frame {
   display: grid;
-  flex: 0 0 82px;
+  flex: 0 0 92px;
   place-items: center;
-  width: 82px;
-  height: 82px;
+  width: 92px;
+  height: 92px;
   overflow: hidden;
   border-radius: 50%;
 }
 
 .footer-logo {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 109%;
+  height: 109%;
+  border-radius: 50%;
   object-fit: cover;
-  transform: scale(1.1);
 }
 
 .footer-brand strong {
   color: var(--white);
-  font-size: 1.05rem;
+  font-size: var(--text-base);
 }
 
 .footer-brand p {
@@ -1146,7 +1288,7 @@ h3 {
 }
 
 .footer-navigation a {
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
 }
 
 .footer-navigation a:hover,
@@ -1181,7 +1323,7 @@ h3 {
 }
 
 .footer-resource i:last-child {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .footer-bottom {
@@ -1196,7 +1338,7 @@ h3 {
 
 .footer p {
   color: rgba(255, 255, 255, 0.75);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .back-to-top {
@@ -1208,7 +1350,7 @@ h3 {
   padding: 0.65rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   transition:
     background-color 0.25s ease,
@@ -1278,9 +1420,9 @@ h3 {
   }
 
   .footer-logo-frame {
-    flex-basis: 68px;
-    width: 68px;
-    height: 68px;
+    flex-basis: 76px;
+    width: 76px;
+    height: 76px;
   }
 
   .footer-bottom {
@@ -1366,12 +1508,12 @@ h3 {
   }
 
   .brand-name strong {
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
   }
 
   .brand-name > span {
     margin-top: 0.2rem;
-    font-size: 0.62rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.08em;
   }
 
@@ -1386,7 +1528,7 @@ h3 {
   }
 
   .mission-intro p {
-    font-size: 0.98rem;
+    font-size: var(--text-base);
   }
 
   .mission-resource {
@@ -1425,12 +1567,16 @@ h3 {
   }
 
   .hero h1 {
-    font-size: clamp(2rem, 10vw, 3rem);
+    font-size: clamp(2rem, 1.4rem + 4vw, 3rem);
   }
 
   .hero-quote {
-    padding: 0.85rem 1rem;
+    padding: 0.85rem 2.5rem;
     text-align: center;
+  }
+
+  .hero-quote-window {
+    height: 7.5rem;
   }
 
   .hero-quote::before {
